@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema de Denúncias - Prefeitura de Maceió{% endblock %}</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #005c28;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ff6b00;
+            --text-dark: #333333;
+            --text-light: #6c757d;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: #f5f5f5;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+        }
+
+        .bg-primary-custom {
+            background-color: var(--primary-color) !important;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #004a20;
+            border-color: #004a20;
+        }
+
+        .footer {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+        }
+
+        .alert-lgpd {
+            border-left: 4px solid var(--primary-color);
+            background-color: #e8f5e8;
+        }
+
+        .status-badge {
+            padding: 0.5em 1em;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+        }
+
+        .status-pendente { background-color: #fff3cd; color: #856404; }
+        .status-analise { background-color: #cce7ff; color: #004085; }
+        .status-investigando { background-color: #ffe6cc; color: #663c00; }
+        .status-resolvido { background-color: #d4edda; color: #155724; }
+        .status-arquivado { background-color: #e2e3e5; color: #383d41; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom">
+            <div class="container">
+                <a class="navbar-brand" href="{% url 'lista_denuncias' %}">
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-shield-alt fa-2x me-2"></i>
+                        <div>
+                            <strong>Sistema de Denúncias</strong>
+                            <small class="d-block">Prefeitura de Maceió</small>
+                        </div>
+                    </div>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'nova_denuncia' %}">
+                                <i class="fas fa-plus-circle me-1"></i>Nova Denúncia
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'lista_denuncias' %}">
+                                <i class="fas fa-list me-1"></i>Denúncias
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'politica_privacidade' %}">
+                                <i class="fas fa-user-shield me-1"></i>Privacidade
+                            </a>
+                        </li>
+                        {% if user.is_staff %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'relatorio_conformidade' %}">
+                                <i class="fas fa-chart-bar me-1"></i>Relatórios
+                            </a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="py-4">
+        <div class="container">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-shield-alt me-2"></i>Sistema de Denúncias</h5>
+                    <p>Protegendo a privacidade e segurança de dados dos cidadãos de Maceió</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Links Úteis</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'politica_privacidade' %}" class="text-light">Política de Privacidade</a></li>
+                        <li><a href="{% url 'termo_consentimento' %}" class="text-light">Termos de Uso</a></li>
+                        <li><a href="{% url 'solicitar_acesso' %}" class="text-light">Acessar Seus Dados</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contato</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-phone me-2"></i>(82) 3212-1234</li>
+                        <li><i class="fas fa-envelope me-2"></i>denuncias@maceio.al.gov.br</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i>Prefeitura de Maceió</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <p class="mb-0">
+                        &copy; 2024 Prefeitura Municipal de Maceió. Todos os direitos reservados.
+                        | Conforme Lei Geral de Proteção de Dados (LGPD)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_scripts %}
+    {% endblock %}
+</body>
+</html>
